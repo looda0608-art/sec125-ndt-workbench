@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>§125 Cafeteria Plan NDT Workbench — POP, FSA, DCFSA</title>
+<meta name="description" content="Run the 2026–2027 §125 cafeteria plan nondiscrimination tests from a census CSV or XLSX in your browser: HCI and key-employee screening, the eligibility ratio test, the 25% key-employee concentration test, contributions and benefits utilization with the health safe harbor, the DCFSA 25% owner and 55% average benefits tests, §105(h) Health FSA eligibility and excess reimbursement, the §125(j) simple cafeteria plan safe harbor, and the taxable reclassification schedule. 100% local — zero upload.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://loodatools.com/sec125-ndt-workbench/">
+<meta name="theme-color" content="#070d17">
+<meta name="author" content="LoodaTools">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LoodaTools">
+<meta property="og:title" content="§125 Cafeteria Plan NDT Workbench — POP, FSA, DCFSA">
+<meta property="og:description" content="A census-in, pass/fail-out §125 cafeteria plan nondiscrimination testing workbench: HCI and key-employee screening, eligibility ratio test, 25% key-employee concentration, contributions and benefits test, DCFSA §129(d) tests, §105(h) Health FSA excess reimbursement and the taxable reclassification schedule. Runs entirely in your browser.">
+<meta property="og:url" content="https://loodatools.com/sec125-ndt-workbench/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://loodatools.com/sec125-ndt-workbench/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="§125 Cafeteria Plan Nondiscrimination Testing Workbench — POP, Health FSA, DCFSA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://loodatools.com/sec125-ndt-workbench/og.png">
+<meta name="twitter:title" content="§125 Cafeteria Plan NDT Workbench — POP, FSA, DCFSA">
+<meta name="twitter:description" content="Census CSV/XLSX → §125 eligibility test, 25% key-employee concentration, contributions and benefits test, DCFSA 25%/55% tests, §105(h) Health FSA excess reimbursement, simple cafeteria plan safe harbor and taxable reclassification. 100% in your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070d17'/%3E%3Ctext x='16' y='21' font-size='11' font-weight='700' text-anchor='middle' fill='%234fd1c5' font-family='Arial,sans-serif'%3E125%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=20261220a">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://loodatools.com/sec125-ndt-workbench/#app",
+      "name": "§125 Cafeteria Plan Nondiscrimination Testing Workbench",
+      "url": "https://loodatools.com/sec125-ndt-workbench/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "description": "A browser-local §125 cafeteria plan nondiscrimination testing workbench: upload a census CSV or XLSX and get the §125(e) highly compensated individual and §416(i) key employee screening, the §1.125-7(b) eligibility test with the §1.410(b)-4 safe harbor percentages, the §125(b)(2) 25% key employee concentration test, the §125(c) contributions and benefits test with the §125(g)(2) health safe harbor and premium-only-plan safe harbor, the §129(d) DCFSA 25% owner and 55% average benefits tests, the §105(h) Health FSA eligibility test, benefits test and excess reimbursement, the §125(j) simple cafeteria plan safe harbor, the §125(i) and §129(a)(2) statutory limits, and the taxable reclassification schedule. 100% local, no upload.",
+      "isAccessibleForFree": true,
+      "datePublished": "2026-12-20",
+      "dateModified": "2026-12-20",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Census CSV / XLSX import with column mapping and SSN / name / DOB discard",
+        "§125(e) highly compensated individual and §414(q) HCE screening with §318 family attribution",
+        "§416(i) key employee screening on the prior-year or current-year basis with the officer cap",
+        "§1.125-7(b) eligibility test: ratio percentage, §1.410(b)-4 safe / unsafe harbor percentages, 3-year rule",
+        "§125(b)(2) 25% key employee concentration test with required reduction and increase scenarios",
+        "§125(c) contributions and benefits test: availability, qualified-benefit and flex-credit utilization, §125(g)(2) health benefit safe harbor, §1.125-7(f) premium-only-plan safe harbor",
+        "§129(d) DCFSA tests: 25% principal-owner concentration, 55% average benefits, classification, $7,500 limit",
+        "§105(h) Health FSA eligibility 70/80% test, benefits test and excess reimbursement worksheet",
+        "§125(j) simple cafeteria plan safe harbor evaluation",
+        "Printable testing report, reclassification schedule CSV, §105(h) excess reimbursement CSV and full results JSON"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Web tools", "item": "https://loodatools.com/" },
+        { "@type": "ListItem", "position": 2, "name": "§125 Cafeteria Plan Nondiscrimination Testing Workbench", "item": "https://loodatools.com/sec125-ndt-workbench/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "What is §125 cafeteria plan nondiscrimination testing?", "acceptedAnswer": { "@type": "Answer", "text": "A cafeteria plan lets employees choose between cash and qualified benefits — pre-tax health premiums (a premium-only plan), a health FSA and a dependent care FSA — without the choice itself being taxed. For that to hold, §125(b) requires that the plan not discriminate in favor of highly compensated individuals as to eligibility, not discriminate in favor of highly compensated participants as to contributions and benefits, and not provide more than 25% of the qualified benefits to key employees. A health FSA is also a self-insured medical reimbursement plan tested under §105(h), and a DCFSA is tested under §129(d). A plan that fails loses the exclusion for the highly compensated participants, key employees or HCEs affected — the workbench lists them and the dollar amounts." } },
+        { "@type": "Question", "name": "Who is a highly compensated individual under §125(e)?", "acceptedAnswer": { "@type": "Answer", "text": "Under §125(e) and Prop. Treas. Reg. §1.125-7(a), a highly compensated individual is an officer (any officer — there is no pay threshold), a shareholder who owns more than 5% of the voting power or value of the stock (determined without attribution), or a highly compensated individual — prior plan year pay over the §414(q)(1)(B) limit ($160,000 for a 2026 plan year, so 2025 pay over $160,000; the employer may also require top-paid-group membership) — and the spouse or dependent of any of those people. A highly compensated participant is one of them who is eligible to participate." } },
+        { "@type": "Question", "name": "How is the §125 eligibility test run?", "acceptedAnswer": { "@type": "Answer", "text": "Prop. Treas. Reg. §1.125-7(b) applies the nondiscriminatory classification test of §1.410(b)-4 with 'highly compensated individual' substituted for HCE. The ratio percentage is the share of non-highly-compensated individuals eligible to participate divided by the share of highly compensated individuals eligible to participate. It is compared with the safe harbor percentage (50%, cut by ¾ of a point for each whole point that the non-highly-compensated concentration percentage exceeds 60%) and the unsafe harbor percentage (40% less the same reduction, never below 20%). At or above the safe harbor the plan passes; below the unsafe harbor it fails; in between the IRS decides on the facts. The classification must also be reasonable, and anyone who has completed three years of employment must be allowed to elect by the first day of the next plan year. If the plan requires three years of service, employees with less than three years may be left out of the test." } },
+        { "@type": "Question", "name": "What is the key employee concentration test?", "acceptedAnswer": { "@type": "Answer", "text": "Under §125(b)(2) and Prop. Treas. Reg. §1.125-7(d), the qualified benefits (statutory nontaxable benefits) provided to key employees may not exceed 25% of the aggregate qualified benefits provided to all employees through the cafeteria plan. If it exceeds 25%, each key employee includes in gross income an amount equal to the maximum taxable benefit he or she could have elected for the plan year. The workbench shows the concentration percentage, the amount over the 25% line, how much key-employee benefits would have to fall (or non-key benefits rise) to pass, and a taxable reclassification schedule." } },
+        { "@type": "Question", "name": "Who is a key employee for the §125(b)(2) test?", "acceptedAnswer": { "@type": "Answer", "text": "A key employee is defined by §416(i)(1): an officer earning more than the indexed threshold ($235,000 for 2026, $245,000 for 2027; no more than the lesser of 50 or 10% of employees, at least three count), a more-than-5% owner (with §318 attribution), or a more-than-1% owner earning over $150,000. Prop. Reg. §1.125-7(a)(10) reads key-employee status at any time during the preceding plan year, so the workbench defaults to prior-year compensation and the prior-year officer threshold ($230,000 for 2026, $235,000 for 2027). A spouse's or child's ownership is added through the Related To column; a spouse of a 55% owner is therefore a key employee too." } },
+        { "@type": "Question", "name": "How does the contributions and benefits test work?", "acceptedAnswer": { "@type": "Answer", "text": "Prop. Treas. Reg. §1.125-7(c) requires a uniform opportunity for similarly situated participants to elect each qualified benefit and a utilization result that does not favor highly compensated participants. Qualified benefits are disproportionate if aggregate qualified benefits elected by highly compensated participants, as a percentage of their aggregate compensation, exceed the same percentage for non-highly-compensated participants. Separately, employer contributions used for qualified benefits (flex credits) as a percentage of pay may not be higher for highly compensated participants. The plan passes if either limb does not discriminate and benefits are uniformly available. A plan can also pass through the health benefit safe harbor or — for a premium-only plan — through the eligibility safe harbor." } },
+        { "@type": "Question", "name": "What is the health benefits safe harbor and the premium-only-plan safe harbor?", "acceptedAnswer": { "@type": "Answer", "text": "Under §125(g)(2) and Prop. Reg. §1.125-7(e), a cafeteria plan providing major-medical health benefits is not discriminatory as to benefits and contributions if employer contributions for each participant equal 100% of the cost of the coverage of the majority of similarly situated highly compensated participants (or at least 75% of the cost of the highest-cost coverage), and any contributions above that bear a uniform relationship to compensation. Under §1.125-7(f), a premium-only plan (POP) is deemed to satisfy the contributions and benefits test if it passes the eligibility safe harbor percentage test. The workbench evaluates both when the census carries the premium and employer-contribution columns." } },
+        { "@type": "Question", "name": "What are the DCFSA tests under §129(d)?", "acceptedAnswer": { "@type": "Answer", "text": "Three tests plus a limit. §129(d)(4): amounts for more-than-5% owners (with attribution) and their spouses or dependents may not exceed 25% of the year's dependent care assistance. §129(d)(2)–(3): eligibility must not discriminate in favor of §414(q) highly compensated employees. §129(d)(8): the average dependent care benefit for non-HCEs must be at least 55% of the HCE average; employees earning less than $25,000 may be ignored, and employees under 21 or with less than one year of service are left out. Separately, the $7,500 exclusion ($3,750 married filing separately) caps what an employee may exclude under §129(a)(2). If a §129(d) test fails, only non-HCEs keep the exclusion." } },
+        { "@type": "Question", "name": "How does the §105(h) Health FSA test work?", "acceptedAnswer": { "@type": "Answer", "text": "A health FSA is a self-insured medical reimbursement plan. §105(h)(3): the plan must benefit 70% of all employees (after excluding those with under 3 years of service, under age 25, part-time or seasonal employees, collective-bargaining employees and nonresident aliens) — or 80% of those eligible if at least 70% of all employees are eligible — or pass a nondiscriminatory classification test. §105(h)(4): the same benefits and the same maximum must be available to every participant. Highly compensated individuals are the 5 highest-paid officers, more-than-10% shareholders and the top-paid 25% of employees (rounded up). Excess reimbursement is taxed to the highly compensated individual: a benefit only they get is excess in full; for an eligibility failure it is the reimbursement × (total reimbursements to highly compensated individuals ÷ total reimbursements to all employees)." } },
+        { "@type": "Question", "name": "What is a simple cafeteria plan?", "acceptedAnswer": { "@type": "Answer", "text": "§125(j) lets an eligible employer (100 or fewer employees in either of the two preceding years) avoid the nondiscrimination tests if the plan (1) lets every employee with 1,000 hours of service in the prior year participate (with limited age, service and bargaining exceptions), (2) lets each eligible employee elect any benefit, and (3) requires the employer to contribute a uniform percentage of at least 2% of pay for each qualified employee, or a matching contribution of at least the lesser of 6% of pay or twice the employee's salary reduction, with the matching rate for highly compensated and key employees no higher. A qualifying plan is treated as meeting §125(b) and (c), §105(h) and §129(d)(2),(3),(4),(8)." } },
+        { "@type": "Question", "name": "What are the 2026 and 2027 limits?", "acceptedAnswer": { "@type": "Answer", "text": "2026: §414(q)(1)(B) highly compensated threshold $160,000 (2025 pay), key-employee officer $235,000, key-employee 1% owner $150,000, health FSA salary reduction $3,400 (carryover $680), DCFSA $7,500 ($3,750 MFS). 2027: the §414(q)(1)(B) limit is $170,000 but the 2027 test still looks at 2026 pay against $160,000; key-employee officer $245,000 (2026 pay against $235,000); health FSA $3,500 (carryover $700); DCFSA unchanged at $7,500. Sources: IRS Notice 2025-67, Notice 2026-66, Rev. Proc. 2025-32, Rev. Proc. 2026-35 and §129(a)(2)(A) as amended by P.L. 119-21." } },
+        { "@type": "Question", "name": "What happens when a test fails?", "acceptedAnswer": { "@type": "Answer", "text": "§125(b)(1): if the eligibility or contributions-and-benefits test fails, the exclusion does not apply to benefits of highly compensated participants — their elected qualified benefits for the plan year become includible in gross income. §125(b)(2): if the key employee concentration test fails, each key employee includes the maximum taxable benefit they could have elected. §129(d): only non-HCEs keep the DCFSA exclusion. §105(h)(7): a highly compensated individual's excess reimbursement is included in income. Amounts are reported in the year the plan year ends. The workbench builds the reclassification schedule and lets you model a benefit reduction or increase to pass." } },
+        { "@type": "Question", "name": "Does my census leave my computer?", "acceptedAnswer": { "@type": "Answer", "text": "No. The census is parsed and tested entirely in your browser tab. There is no server, no upload and no analytics event carrying file data. SSN and employee-name columns are removed at parse time, dates of birth become age at plan-year end and are discarded, and every value is rendered with textContent." } },
+        { "@type": "Question", "name": "Is this a substitute for a TPA, CPA or ERISA counsel?", "acceptedAnswer": { "@type": "Answer", "text": "No. It is an educational estimate built on the 2026 and 2027 limits and the published regulations, including proposed regulations that are not final. It does not model full multi-level §318 attribution, controlled-group aggregation, the average benefit test, permitted disaggregation of the under-3-year group, non-resident alien exclusions (no census field), actual claims run-out, or HSA, group-term life and other benefits outside the three modules. Confirm the result with your TPA, CPA or ERISA counsel before changing elections or payroll." } }
+      ]
+    }
+  ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T49T0RE5WC');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7997746626451818" crossorigin="anonymous"></script>
+<style id="ltb-css">
+.ltb{--ltb-line:rgba(128,138,152,.30);--ltb-fill:rgba(128,138,152,.09);--ltb-accent:var(--gold,var(--accent,#4cc9a8));
+max-width:1080px;margin:0 auto;padding:0 18px;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif}
+.ltb *{box-sizing:border-box}
+.ltb .ltb-in{display:flex;align-items:center;gap:10px;min-width:0;padding:7px 8px 7px 12px;border:1px solid var(--ltb-line);border-radius:14px;background:var(--ltb-fill)}
+.ltb .ltb-lbl{flex:0 0 auto;font-size:12px;font-weight:800;line-height:1.2;opacity:.78;white-space:nowrap}
+.ltb .ltb-chips{display:flex;flex:1 1 auto;flex-wrap:nowrap;align-items:center;gap:6px;min-width:0;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:1px 2px 3px;scrollbar-width:thin;scrollbar-color:rgba(128,138,152,.45) transparent}
+.ltb .ltb-chips::-webkit-scrollbar{height:4px}
+.ltb .ltb-chips::-webkit-scrollbar-thumb{background:rgba(128,138,152,.45);border-radius:4px}
+.ltb .ltb-a{display:inline-flex;flex:0 0 auto;align-items:center;padding:6px 11px;border:1px solid var(--ltb-line);border-radius:999px;color:inherit;text-decoration:none;font-size:12.5px;font-weight:700;line-height:1.2;white-space:nowrap;transition:background .15s,border-color .15s}
+.ltb .ltb-a:hover{border-color:var(--ltb-accent);background:rgba(128,138,152,.16)}
+.ltb .ltb-a[aria-current="page"]{font-weight:800;border-color:var(--ltb-accent);box-shadow:inset 0 0 0 1px var(--ltb-accent)}
+.ltb .ltb-a[aria-current="page"]::before{content:"";display:inline-block;width:5px;height:5px;margin-right:6px;border-radius:50%;background:var(--ltb-accent)}
+.ltb .ltb-hub{flex:0 0 auto;border-style:dashed;opacity:.82;margin-left:2px}
+@media (max-width:640px){.ltb{padding:0 14px}.ltb .ltb-in{padding:6px 6px 6px 9px;gap:8px}.ltb .ltb-lbl{font-size:11px}.ltb .ltb-a{font-size:12px;padding:6px 9px}}
+@media (max-width:420px){.ltb .ltb-lbl{display:none}}
+@media print{.ltb{display:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top">§125 NDT Workbench</a>
+    <nav aria-label="Page sections">
+      <a href="#workbench">Workbench</a>
+      <a href="#limits2026">Limits</a>
+      <a href="#guide">Guide</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="ltb" id="ltb-nav" aria-label="US payroll and benefits — related tools">
+<div class="ltb-in">
+<span class="ltb-lbl">US payroll</span>
+<div class="ltb-chips" id="ltb-chips">
+<a class="ltb-a" href="/sec125-ndt-workbench/" aria-current="page">§125 NDT</a>
+<a class="ltb-a" href="/401k-ndt-workbench/">401(k) NDT</a>
+<a class="ltb-a" href="/ichra-dcfsa-calc/">ICHRA &amp; DCFSA</a>
+<a class="ltb-a" href="/payroll-change-workbench/">Payroll</a>
+<a class="ltb-a" href="/w2-vs-1099-cost/">W-2 vs 1099</a>
+<a class="ltb-a" href="/rsu-withholding-gap/">RSU gap</a>
+</div>
+<a class="ltb-a ltb-hub" href="/en/">All tools</a>
+</div>
+</nav>
+
+<main id="top" class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">US cafeteria plan compliance · 2026 plan year · runs in your browser</p>
+    <h1>§125 Cafeteria Plan NDT Workbench — POP, FSA, DCFSA: nondiscrimination testing from your census</h1>
+    <p class="lede"><strong>Short answer:</strong> load an employee census (CSV or XLSX) and the workbench runs the <strong>§125</strong> eligibility, key-employee, contributions-and-benefits and DCFSA tests plus the <strong>§105(h)</strong> Health FSA test on the 2026 limits, then lists who becomes taxable and how to fix it — all in your browser.</p>
+    <div class="hero-cta">
+      <button id="btnSampleHero" class="btn cta cta-lg" type="button">Load Sample Company CSV (25 Employees)</button>
+      <span class="hero-cta-note">Worked 25-employee example · no sign-up · nothing leaves your browser</span>
+    </div>
+    <p class="lede">The census holds SSNs, names and pay, so none of it is uploaded. <strong>SSN and name columns are discarded on load; dates of birth become an age and are discarded too.</strong> Everything on this page runs inside your browser tab.</p>
+    <div class="badges">
+      <span class="badge">2026–2027 limits — Notice 2025-67 · Notice 2026-66 · Rev. Proc. 2026-35</span>
+      <span class="badge">§125(b) · §125(c) · §125(g)(2) · §125(j) · §129(d) · §105(h)</span>
+      <span class="badge">Basis date 2026-12-20</span>
+      <span class="badge">No login · no upload</span>
+    </div>
+    <p class="privacy-banner" id="privacyBanner"><strong>100% Local Browser Processing — Zero Server Upload.</strong> Open F12 → Network and confirm 0 requests carrying file data while you load a census and run the tests.</p>
+  </section>
+
+<div class="ad-slot" data-ad-slot="top" hidden aria-label="Advertisement"></div>
+
+  <div class="tabbar" role="tablist" aria-label="Workbench steps">
+    <button class="tabbtn" id="tab-census" type="button" role="tab" aria-selected="true" aria-controls="panel-census" data-tab="census"><span>1 · Census</span><span class="t-sub">CSV / XLSX · sample · validation</span></button>
+    <button class="tabbtn" id="tab-plan" type="button" role="tab" aria-selected="false" aria-controls="panel-plan" data-tab="plan" tabindex="-1"><span>2 · Plan setup</span><span class="t-sub">Year · eligibility · toggles</span></button>
+    <button class="tabbtn" id="tab-results" type="button" role="tab" aria-selected="false" aria-controls="panel-results" data-tab="results" tabindex="-1"><span>3 · Test results</span><span class="t-sub">Eligibility · key 25% · C&amp;B · §129 · §105(h)</span></button>
+    <button class="tabbtn" id="tab-fixes" type="button" role="tab" aria-selected="false" aria-controls="panel-fixes" data-tab="fixes" tabindex="-1"><span>4 · Reclassification &amp; fixes</span><span class="t-sub">Taxable amounts · what-if scenarios</span></button>
+    <button class="tabbtn" id="tab-reports" type="button" role="tab" aria-selected="false" aria-controls="panel-reports" data-tab="reports" tabindex="-1"><span>5 · Reports</span><span class="t-sub">Print · CSV · JSON</span></button>
+  </div>
+
+  <div id="workbench">
+
+  <!-- ══════════════ 1 · CENSUS ══════════════ -->
+  <section class="panel card" id="panel-census" role="tabpanel" aria-labelledby="tab-census">
+    <div class="card-head">
+      <h2>1 · Load the plan census</h2>
+      <div class="btns">
+        <button id="btnSample" class="btn cta small" type="button">Load Sample Company CSV (25 Employees)</button>
+        <button id="btnPasteToggle" class="btn small" type="button" aria-expanded="false">Paste from Excel</button>
+        <button id="btnChoose" class="btn small" type="button">Upload CSV / XLSX</button>
+        <input id="fileInput" type="file" accept=".csv,.tsv,.txt,.xlsx,.xlsm,.xls" hidden>
+      </div>
+    </div>
+
+    <div id="dropZone" class="dropzone" tabindex="0" role="button" aria-label="Drop a census CSV or XLSX file here">
+      <strong>Drop a census CSV or XLSX here</strong> <span class="dim">— or use the buttons above. Multiple files are merged (column names must match). Recognizes pay-system exports with dollar signs, quoted commas, blank cells, Total rows, a BOM and extra sensitive columns.</span>
+    </div>
+
+    <div id="pasteWrap" class="hidden">
+      <label for="pasteBox">Paste cells copied from Excel / Google Sheets (include the header row)</label>
+      <textarea id="pasteBox" class="pastebox" rows="6" spellcheck="false" placeholder="Employee ID&#9;DOB&#9;Hire Date&#9;Compensation&#9;Pre-tax Health Premiums&#9;Health FSA Election&#9;DCFSA Election&#10;E001&#9;1972-05-09&#9;2012-01-15&#9;$190,000&#9;$9,000&#9;$3,400&#9;$5,000"></textarea>
+      <div class="actions"><button id="btnParsePaste" class="btn primary small" type="button">Parse pasted table</button><span id="pasteMsg" class="small dim"></span></div>
+    </div>
+
+    <p id="censusStatus" class="statusline">No census loaded yet — press <strong>Load Sample Company CSV (25 Employees)</strong> to see the whole workbench with a worked example.</p>
+    <p id="privacyNote" class="hint"></p>
+
+    <details id="mapDetails" class="inner-details" hidden>
+      <summary>Column mapping — auto-detected from the header row (adjust any field that is wrong)</summary>
+      <p class="hint">The mapping is applied to the rows you already loaded; changing a field re-maps and re-runs every test instantly. SSN and name columns are never mapped — they were discarded at load.</p>
+      <div id="mapGrid" class="mapgrid"></div>
+    </details>
+
+    <div id="warnBox" class="warnbox"></div>
+
+    <div class="tablewrap" id="censusTable"></div>
+
+    <div class="actions">
+      <button id="btnToPlan" class="btn small" type="button">Next: plan setup →</button>
+      <span class="small dim" id="loadSummary"></span>
+    </div>
+  </section>
+
+  <!-- ══════════════ 2 · PLAN SETUP ══════════════ -->
+  <section class="panel card" id="panel-plan" role="tabpanel" aria-labelledby="tab-plan" hidden>
+    <div class="card-head">
+      <h2>2 · Plan design &amp; testing elections</h2>
+      <div class="btns"><button id="btnPlanDefault" class="btn small ghost" type="button">Reset plan design</button></div>
+    </div>
+
+    <div class="grid3">
+      <div class="field">
+        <label for="planYear">Plan year (limits)</label>
+        <select id="planYear"><option value="2026" selected>2026 — Notice 2025-67 / Rev. Proc. 2025-32</option><option value="2027">2027 — Notice 2026-66 / Rev. Proc. 2026-35</option></select>
+      </div>
+      <div class="field">
+        <label for="minAge">Minimum age for eligibility</label>
+        <input id="minAge" type="number" min="0" max="25" step="1" value="21" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="serviceYears">Service requirement (years, 0 = none)</label>
+        <input id="serviceYears" type="number" min="0" max="5" step="1" value="1" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="serviceHours">Service requirement (hours, 0 = none)</label>
+        <input id="serviceHours" type="number" min="0" max="2080" step="1" value="1000" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="excludedClasses">Excluded classifications (comma-separated)</label>
+        <input id="excludedClasses" type="text" value="" placeholder="e.g. Union, Leased" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="keyBasis">Key employee compensation year (§416(i))</label>
+        <select id="keyBasis"><option value="prior" selected>Preceding plan year (Prop. Reg. §1.125-7(a)(10))</option><option value="current">Current plan year</option></select>
+      </div>
+      <div class="field">
+        <label for="maxTaxable">Max taxable (cash) benefit a key employee could elect — annual $</label>
+        <input id="maxTaxable" type="number" min="0" step="1" value="0" inputmode="numeric" placeholder="0 = use Cash in Lieu column, else qualified benefits">
+      </div>
+      <div class="field">
+        <label for="simplePriorYearEmployees">Simple plan: average employees in prior year (0 = census count)</label>
+        <input id="simplePriorYearEmployees" type="number" min="0" step="1" value="0" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="simpleMethod">Simple plan (§125(j)(3)) contribution method</label>
+        <select id="simpleMethod"><option value="nonelective" selected>Nonelective ≥ 2% of pay (uniform)</option><option value="matching">Match ≥ lesser of 6% or 2× salary reduction</option></select>
+      </div>
+      <div class="field">
+        <label for="simpleNonelectivePct">Simple plan nonelective % (≥ 2)</label>
+        <input id="simpleNonelectivePct" type="number" min="0" max="20" step="0.5" value="2" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="simpleMatchingCapPct">Simple plan match cap % (≤ 6)</label>
+        <input id="simpleMatchingCapPct" type="number" min="0" max="20" step="0.5" value="6" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="hfsaPartTimeHours">§105(h) part-time threshold (annual hours)</label>
+        <input id="hfsaPartTimeHours" type="number" min="0" max="2080" step="10" value="1820" inputmode="numeric">
+      </div>
+    </div>
+
+    <div class="checks">
+      <label class="chk"><input id="reasonableClass" type="checkbox" checked> Eligibility classification uses objective business criteria (reasonable classification)</label>
+      <label class="chk"><input id="topPaid" type="checkbox"> §125(e) top-paid group election (top 20% by prior-year pay)</label>
+      <label class="chk"><input id="familyAttr" type="checkbox" checked> Apply §318 family attribution through the Related To column (one level)</label>
+      <label class="chk"><input id="planRequires3Years" type="checkbox"> Plan requires 3 years of service (under-3-year employees left out of the eligibility test)</label>
+      <label class="chk"><input id="uniformAvail" type="checkbox" checked> Uniform opportunity for similarly situated participants to elect each qualified benefit</label>
+      <label class="chk"><input id="premiumOnly" type="checkbox"> Premium-only plan (POP): only pre-tax insurance premiums (§1.125-7(f) safe harbor)</label>
+      <label class="chk"><input id="dcfsaUnder25k" type="checkbox"> DCFSA: disregard employees paid under $25,000 (§129(d)(8)(B))</label>
+      <label class="chk"><input id="dcfsaMfs" type="checkbox"> DCFSA limit $3,750 (married filing separately)</label>
+      <label class="chk"><input id="hfsaExcludeService3" type="checkbox" checked> §105(h): exclude employees with under 3 years of service</label>
+      <label class="chk"><input id="hfsaExcludeAge25" type="checkbox" checked> §105(h): exclude employees under age 25</label>
+      <label class="chk"><input id="hfsaExcludePartTime" type="checkbox" checked> §105(h): exclude part-time employees (under 35 h/week)</label>
+      <label class="chk"><input id="hfsaExcludeCBA" type="checkbox" checked> §105(h): exclude collective-bargaining employees</label>
+      <label class="chk"><input id="hfsaUniformBenefits" type="checkbox" checked> §105(h): the same benefits and the same maximum are available to every participant</label>
+      <label class="chk"><input id="testSimplePlan" type="checkbox"> Test the §125(j) simple cafeteria plan safe harbor (treats all §125(b)/(c), §105(h) and §129(d) tests as met if it qualifies)</label>
+    </div>
+
+    <p class="hint" id="limitsInline"></p>
+    <p class="hint"><strong>What the engine assumes:</strong> a calendar plan year; the §125(e) HCE lookback uses the prior-year compensation column (current pay only when that column is missing and flagged); §125(e) officers carry no pay threshold and the 5% shareholder test is applied without attribution, while a spouse or dependent of a highly compensated individual is added through the Related To column; key employees under §416(i) use the preceding plan year compensation and officer threshold by default (toggle to current year) with one-level §318 attribution; "benefits" in the eligibility tests means eligible to participate under the plan's age / service / classification conditions; the §105(h) top-paid 25% pool keeps excludable employees who are participants; Health FSA reimbursements come from the reimbursement column when present, otherwise the election is used as the assumed reimbursement; a §105(h) benefits-test failure is read from the maximum-reimbursement column when it is present (a higher maximum for highly compensated individuals) and otherwise from the uniform-benefits attestation.</p>
+  </section>
+
+  <!-- ══════════════ 3 · TEST RESULTS ══════════════ -->
+  <section class="panel card" id="panel-results" role="tabpanel" aria-labelledby="tab-results" hidden>
+    <div class="card-head">
+      <h2>3 · Nondiscrimination test results</h2><span class="small dim" id="countsLine"></span>
+    </div>
+    <div id="summaryTiles" class="tiles"></div>
+    <div id="eligBody"></div>
+    <div id="keyBody"></div>
+    <div id="cbBody"></div>
+    <div id="dcfsaBody"></div>
+    <div id="hfsaBody"></div>
+    <div id="simpleBody"></div>
+    <div id="limitsBody"></div>
+  </section>
+
+  <!-- ══════════════ 4 · RECLASSIFICATION & FIXES ══════════════ -->
+  <section class="panel card" id="panel-fixes" role="tabpanel" aria-labelledby="tab-fixes" hidden>
+    <div class="card-head"><h2>4 · Taxable reclassification &amp; fix scenarios</h2></div>
+    <div id="reclassBody"></div>
+    <div id="keyFixBody"></div>
+    <div id="cbFixBody"></div>
+    <div id="dcfsaFixBody"></div>
+    <div id="hfsaExcessBody"></div>
+    <p class="hint">A §125(b)(1) failure makes the qualified benefits of highly compensated participants includible in gross income for the plan year; a §125(b)(2) failure adds to each key employee's income the maximum taxable benefit they could have elected. Amounts are reported in the tax year in which the plan year ends. The what-if numbers show the benefit reduction or increase that would bring each test to the line on this census — they do not re-run the other tests.</p>
+  </section>
+
+  <!-- ══════════════ 5 · REPORTS ══════════════ -->
+  <section class="panel card" id="panel-reports" role="tabpanel" aria-labelledby="tab-reports" hidden>
+    <div class="card-head"><h2>5 · Reports &amp; files</h2></div>
+    <p class="hint">Everything below is generated in your browser from the data already on this page. Nothing is uploaded; downloads are built from memory.</p>
+    <div class="actions">
+      <button id="btnPrint" class="btn primary small" type="button">Print / save testing report (PDF)</button>
+      <button id="btnCsvSummary" class="btn small" type="button">Testing summary CSV</button>
+      <button id="btnCsvReclass" class="btn small" type="button">Taxable reclassification CSV</button>
+      <button id="btnCsvHfsa" class="btn small" type="button">§105(h) excess reimbursement CSV</button>
+      <button id="btnCsvJson" class="btn small" type="button">Full results JSON</button>
+    </div>
+    <div id="reportSummary" class="reportsum"></div>
+  </section>
+
+  </div><!-- /workbench -->
+
+<div class="ad-slot" data-ad-slot="result" hidden aria-label="Advertisement"></div>
+
+  <!-- ═══════════════ LIMITS ═══════════════ -->
+  <section id="limits2026" class="card">
+    <h2>2026 and 2027 limits used by the tests</h2>
+    <div class="tablewrap">
+      <table class="tbl limtbl">
+        <thead><tr><th>Item</th><th class="num">2026</th><th class="num">2027</th><th>Code section</th></tr></thead>
+        <tbody>
+          <tr><td>Highly compensated threshold — the §414(q)(1)(B) limit in effect</td><td class="num">$160,000</td><td class="num">$170,000</td><td>§414(q)(1)(B) · Notice 2025-67 / 2026-66</td></tr>
+          <tr><td>HCE lookback pay tested in that plan year (prior-year limit)</td><td class="num">$160,000 (2025 pay)</td><td class="num">$160,000 (2026 pay)</td><td>§414(q)(1)(B)</td></tr>
+          <tr><td>Key-employee officer threshold</td><td class="num">$235,000</td><td class="num">$245,000</td><td>§416(i)(1)(A)(i)</td></tr>
+          <tr><td>Key-employee 1% owner threshold (not indexed)</td><td class="num">$150,000</td><td class="num">$150,000</td><td>§416(i)(1)(A)(iii)</td></tr>
+          <tr><td>Dependent care FSA — single or married filing jointly</td><td class="num">$7,500</td><td class="num">$7,500</td><td>§129(a)(2)(A) · P.L. 119-21 §70404</td></tr>
+          <tr><td>Dependent care FSA — married filing separately</td><td class="num">$3,750</td><td class="num">$3,750</td><td>§129(a)(2)(A)</td></tr>
+          <tr><td>Health FSA salary reduction limit</td><td class="num">$3,400</td><td class="num">$3,500</td><td>§125(i) · Rev. Proc. 2025-32 / 2026-35</td></tr>
+          <tr><td>Health FSA maximum carryover</td><td class="num">$680</td><td class="num">$700</td><td>§125(i) · 20% of the limit</td></tr>
+          <tr><td>Key-employee concentration limit</td><td class="num">25%</td><td class="num">25%</td><td>§125(b)(2)</td></tr>
+          <tr><td>DCFSA average benefits test / owner concentration</td><td class="num">55% / 25%</td><td class="num">55% / 25%</td><td>§129(d)(8) / §129(d)(4)</td></tr>
+          <tr><td>§105(h) eligibility test</td><td class="num">70% / 80%</td><td class="num">70% / 80%</td><td>§105(h)(3)(A)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">Sources: IRS Notice 2025-67 (2026 retirement limits), IRS Notice 2026-66 (2027 retirement limits), IRS Rev. Proc. 2025-32 (2026 FSA limits), Rev. Proc. 2026-35 (2027 FSA limits), IRC §129(a)(2)(A) as amended by the One Big Beautiful Bill Act (P.L. 119-21, §70404). The §414(q)(1)(B) figure announced for a year applies to the lookback test of the following plan year: a 2027 plan year tests 2026 pay against $160,000, and the $170,000 figure first applies to 2027 pay.</p>
+  </section>
+
+  <!-- ═══════════════ GUIDE ═══════════════ -->
+  <section id="guide" class="card guide">
+    <h2>How §125 cafeteria plan nondiscrimination testing works</h2>
+
+    <h3>What this workbench calculates</h3>
+    <p>A §125 cafeteria plan lets employees choose between cash and qualified benefits — pre-tax insurance premiums (a premium-only plan, or POP), a health FSA, a dependent care FSA, HSA contributions — without the choice itself becoming taxable. That exclusion is conditional. §125(b) says the plan may not discriminate in favor of highly compensated individuals as to eligibility, may not discriminate in favor of highly compensated participants as to contributions and benefits, and may not provide more than 25% of the qualified benefits to key employees. A health FSA is also a self-insured medical reimbursement plan under §105(h), and a DCFSA is a separate statutory program tested under §129(d).</p>
+    <p>The workbench takes an employee census and walks through the chain: who is a highly compensated individual under §125(e) and a key employee under §416(i); who is eligible to participate; the §1.125-7(b) eligibility test against the §1.410(b)-4 safe and unsafe harbor percentages; the 25% key-employee concentration test; the §125(c) contributions and benefits test (benefit availability, benefit utilization, the flex-credit limb, the §125(g)(2) health benefits safe harbor and the §1.125-7(f) premium-only-plan safe harbor); the §129(d) DCFSA tests (25% principal-owner concentration, 55% average benefits, classification) and the §7,500 limit; the §105(h) Health FSA eligibility test, benefits test and per-individual excess reimbursement; the §125(j) simple cafeteria plan safe harbor; the §125(i) and §129(a)(2) statutory limits; and the taxable reclassification schedule with the what-if reductions that would bring each test to the line.</p>
+    <p>Each module feeds the next. The same classification decides who is highly compensated (for §125), who is an HCE (for §129) and who is a highly compensated individual (for §105(h)) — and the three definitions are not identical. The §125(e) definition has no pay threshold for officers; the §414(q) definition has no officer rule; the §105(h)(5) definition looks at the top-paid 25% plus the five highest-paid officers. Getting those apart is most of the work of §125 testing.</p>
+
+    <h3>Who counts: highly compensated individuals and key employees</h3>
+    <p>Prop. Treas. Reg. §1.125-7(a)(3) defines a <strong>highly compensated individual</strong> as (A) an officer, (B) a five-percent shareholder, or (C) an individual who is "highly compensated" — and a spouse or dependent of any of them. Officer means any officer of the employer for the preceding plan year (the current year in the first year of employment), judged on the facts and circumstances, with no compensation threshold. The five-percent shareholder test is applied <em>without</em> attribution — the owner column itself must exceed 5%. "Highly compensated" uses §414(q)(1)(B) on prior-year compensation — $160,000 for a 2026 plan year (2025 pay) and still $160,000 for 2027 (2026 pay) — and, if the employer elects, membership in the top-paid group (top 20% by pay). A highly compensated <em>participant</em> is a highly compensated individual who is eligible to participate; the §125(c) test uses participants, the eligibility test uses individuals.</p>
+    <p>A <strong>key employee</strong> is defined by §416(i)(1): an officer earning more than the indexed threshold ($235,000 for 2026, $245,000 for 2027 — capped at the lesser of 50 or 10% of employees, with at least three counted), a more-than-5% owner with §318 attribution, or a more-than-1% owner earning over $150,000. Prop. Reg. §1.125-7(a)(10) reads key-employee status at any time during the preceding plan year, so the workbench's default basis is prior-year pay against the prior-year officer threshold ($230,000 for a 2026 plan year, $235,000 for 2027). Switching the basis to current-year in Plan setup moves an officer whose 2026 pay crosses $235,000 into the key-employee group. The Related To column adds a related employee's ownership (one level): the spouse of a 55% owner is attributed 55% and is therefore a key employee herself, and also a highly compensated individual.</p>
+
+    <h3>The §125 eligibility test and the §410(b)-4 safe harbor table</h3>
+    <p>The eligibility test is the nondiscriminatory classification test of §1.410(b)-4, run with "highly compensated individual" in place of HCE. The plan must cover a group that qualifies under a <strong>reasonable classification</strong> (job category, salaried versus hourly, location — objective business criteria, not names) and the group must satisfy the safe harbor percentage test or the facts-and-circumstances test. The <strong>ratio percentage</strong> is the percentage of non-highly-compensated individuals who are eligible divided by the percentage of highly compensated individuals who are eligible.</p>
+    <p>The yardsticks move with the workforce. Let <em>c</em> be the non-highly-compensated concentration percentage — non-highly-compensated individuals divided by everyone left in the test. The safe harbor percentage is 50% when <em>c</em> is 60% or less; above that it falls by ¾ of a percentage point for each whole point of <em>c</em> over 60. The unsafe harbor percentage is 40% less the same reduction, never below 20%. A ratio at or above the safe harbor passes; below the unsafe harbor the plan fails; in between the IRS decides on the facts. A workforce that is 75% non-highly-compensated has a safe harbor of 38.75% and an unsafe harbor of 28.75%, so a 88.89% ratio passes comfortably even with a few ineligible employees.</p>
+    <p>Two further rules are checked. First, if the plan requires three years of service, employees with less than three years may be left out of the test; if it lets people in earlier, they must be counted. Employees covered by a collective bargaining agreement (except key employees) may also be left out. Second, §1.125-7(b)(2) requires that any employee who has completed three years of employment and meets the plan's other conditions be allowed to elect to participate no later than the first day of the first plan year that begins after the three years are completed. The workbench lists anyone with three or more years of service who is not eligible.</p>
+
+    <h3>The 25% key-employee concentration test</h3>
+    <p>Under §125(b)(2), the qualified benefits provided to key employees through the cafeteria plan may not exceed 25% of the aggregate qualified benefits provided to all employees through the plan. "Qualified benefits" here are the statutory nontaxable benefits actually provided through the plan — the pre-tax premiums, health FSA and DCFSA salary reductions, and any employer flex credits used to buy qualified benefits. The test is measured on the last day of the plan year over everyone who was an employee on any day during the year.</p>
+    <p>If key employees receive more than 25%, §125(b)(2) turns off the exclusion for key employees, and the proposed regulation says each key employee includes in gross income an amount equal to the <strong>maximum taxable benefit</strong> that he or she could have elected for the plan year — not merely the excess. The workbench therefore asks for the plan's cash option (or the Cash in Lieu column; if neither is present it uses the key employee's qualified benefits and flags the assumption). On the 25-employee sample, four key employees — two owners, a spouse attributed through §318, and an officer over the prior-year threshold — receive 30.62% of the qualified benefits, so the test fails; cutting $21,133.34 of key-employee benefits, or adding $63,400 of non-key benefits, would bring the ratio back to 25%.</p>
+
+    <h3>Contributions and benefits: availability, utilization and the two safe harbors</h3>
+    <p>Prop. Reg. §1.125-7(c) has two halves. <strong>Benefit availability</strong> is an attestation: each similarly situated participant must have a uniform opportunity to elect each qualified benefit (and a uniform employer-contribution election). <strong>Benefit utilization</strong> is arithmetic: qualified benefits are disproportionately elected by highly compensated participants if the aggregate qualified benefits they elect, measured as a percentage of their aggregate compensation, exceed the same percentage for non-highly-compensated participants. A second limb compares employer contributions used for qualified benefits — flex credits — as a percentage of pay for the two groups. The plan is not discriminatory if <em>either</em> limb comes out clean, provided availability is uniform.</p>
+    <p>There are two safe harbors. Under <strong>§125(g)(2)</strong> (Prop. Reg. §1.125-7(e)), a plan providing major-medical health benefits is safe if employer contributions on behalf of each participant equal 100% of the cost of the coverage of the majority of similarly situated highly compensated participants, or at least 75% of the cost of the highest-cost coverage, and any contributions above that bear a uniform relationship to compensation. The workbench computes both tests from a Health Premium Cost column and an Employer Health Contribution column and checks that the excess over the threshold is the same percentage of pay for everyone. Under <strong>§1.125-7(f)</strong>, a premium-only plan is deemed to satisfy the contributions and benefits test if it passes the eligibility safe harbor percentage test.</p>
+
+    <h3>Dependent care FSA: §129(d) tests and the $7,500 limit</h3>
+    <p><strong>25% principal-owner concentration (§129(d)(4)).</strong> Not more than 25% of the year's dependent care assistance may go to shareholders or owners who own more than 5% (with attribution) and their spouses or dependents. The sample lands at 24.59% — just inside the line.</p>
+    <p><strong>55% average benefits test (§129(d)(8)).</strong> The average dependent care benefit provided to non-highly-compensated employees must be at least 55% of the average for highly compensated employees. The average is taken over all non-excluded employees, including those who elected nothing. Employees under 21 or with less than one year of service are left out (§129(d)(9)), and an employer may disregard employees earning less than $25,000 for salary-reduction benefits. If the test fails, only non-highly-compensated employees keep the exclusion (§129(d)(1)). The workbench also computes the total non-HCE benefit that would close the shortfall.</p>
+    <p><strong>Eligibility (§129(d)(2)–(3)).</strong> The program must benefit employees under a classification that is not discriminatory in favor of §414(q) highly compensated employees; the workbench runs the same ratio percentage test and safe harbor table. <strong>Limit (§129(a)(2)(A)).</strong> The exclusion is capped at $7,500 ($3,750 married filing separately) — unchanged for 2027 since the One Big Beautiful Bill Act raised it from $5,000 in 2026. Any election above the limit is simply included in the employee's gross income.</p>
+
+    <h3>Health FSA and §105(h): the 70/80% test, the benefits test and excess reimbursement</h3>
+    <p>A health FSA is a self-insured medical reimbursement plan, so §105(h) applies on top of §125. <strong>Eligibility (§105(h)(3)(A)).</strong> The plan must benefit 70% or more of all employees, or 80% or more of the employees eligible to benefit if at least 70% of all employees are eligible — or benefit employees under a nondiscriminatory classification. For this test an employer may leave out employees with under 3 years of service, under age 25, part-time employees (customarily under 35 hours a week), seasonal employees, collective-bargaining employees and nonresident aliens.</p>
+    <p><strong>Benefits (§105(h)(4)).</strong> Every benefit and every maximum available to a highly compensated individual must be available to all other participants, on the same terms, and the maximum limit may not vary with age or service.</p>
+    <p><strong>Highly compensated individuals (§105(h)(5))</strong> are the five highest-paid officers, shareholders owning more than 10% (with §318 attribution), and the highest-paid 25% of all employees — a number rounded up, so 20 employees produce the top 5, and excludable employees who do participate stay in the count. On the sample, the Health FSA maximum is $5,000 for the highly compensated individuals and $3,400 for everyone else, so the benefits test fails; the excess reimbursement equals the amount reimbursed to each highly compensated individual over the $3,400 maximum — $200 for the officer reimbursed $3,600 and $1,100 for the officer reimbursed $4,500. When the failure is an <em>eligibility</em> failure instead, the formula is the reimbursement paid to the individual multiplied by a fraction: the total reimbursements paid to all highly compensated individuals over the total reimbursements paid to all employees (§1.105-11(e)(3)). The excess is includible in the individual's income in the year the plan year ends.</p>
+
+    <h3>The simple cafeteria plan safe harbor under §125(j)</h3>
+    <p>An eligible employer — 100 or fewer employees on business days in either of the two preceding years — can step out of the nondiscrimination tests with a simple cafeteria plan. The plan must let every employee who worked at least 1,000 hours in the prior year participate (an age-21 / one-year / bargaining / nonresident-alien exception is allowed), let every eligible employee elect any benefit, and require the employer to contribute for each qualified employee (a non-highly-compensated, non-key employee eligible to participate) either a uniform nonelective contribution of at least 2% of pay or a matching contribution of at least the lesser of 6% of pay or twice the employee's salary-reduction contributions, with the matching rate for highly compensated and key employees no higher than for everyone else. A plan that qualifies is treated as meeting §125(b) and (c), §105(h) and §129(d)(2), (3), (4) and (8). Tick the box in Plan setup to evaluate it against the census; the sample has no employer contributions, so it does not qualify.</p>
+
+    <h3>What fails means: the taxable reclassification</h3>
+    <p>If the eligibility or contributions-and-benefits test fails, §125(b)(1) turns off the exclusion for highly compensated participants — the qualified benefits they elected for that plan year become includible in gross income. If the key-employee test fails, each key employee adds the maximum taxable benefit they could have elected. A DCFSA failure taxes only the HCEs, a §105(h) failure taxes the excess reimbursement of each highly compensated individual, and an election above the §125(i) or §129(a)(2) limit is includible to the extent of the excess. All of it is reported in the participant's tax year in which the plan year ends (§125(b)(3), §105(h)(10)).</p>
+
+    <h3>Census checklist before you trust the numbers</h3>
+    <p>Most failed tests are census errors. Check that every employee employed on any day during the plan year is in the file, including people who terminated; that the compensation column is the plan's testing compensation and the prior-year column is last year's pay; that ownership percentages and officer flags are filled in (and Related To / Relationship for family members); that hire dates are real dates; that benefit columns hold the amounts actually elected and reimbursed; and that no "Total" row or repeated header was read as an employee. The workbench flags duplicate IDs, zero pay, benefits larger than pay, missing prior-year pay, missing hire dates, missing ages, missing ownership and empty benefit columns in the Census tab.</p>
+
+    <h3>What the workbench does not do</h3>
+    <p>It does not model multi-level §318 attribution (entities, grandchildren, parents beyond the one related-employee link), controlled-group or affiliated-service-group aggregation, the average benefit test, permissive disaggregation of the under-three-year group (§1.125-7(g)), nonresident-alien exclusions (there is no census column), actual claims run-out, HSA, group-term life and other benefits outside the three modules, or the income tax, FICA and W-2 reporting consequences of a failed test. Proposed regulations under §125 are not final; confirm the result with your TPA, CPA or ERISA counsel before changing elections or payroll. This is not tax or legal advice.</p>
+  </section>
+
+  <!-- ═══════════════ FAQ ═══════════════ -->
+  <section id="faq" class="card">
+    <h2>Frequently asked questions</h2>
+
+    <details class="faq"><summary>What is §125 cafeteria plan nondiscrimination testing?</summary><p>A cafeteria plan lets employees choose between cash and qualified benefits — pre-tax health premiums (a premium-only plan), a health FSA and a dependent care FSA — without the choice itself being taxed. For that to hold, §125(b) requires that the plan not discriminate in favor of highly compensated individuals as to eligibility, not discriminate in favor of highly compensated participants as to contributions and benefits, and not provide more than 25% of the qualified benefits to key employees. A health FSA is also a self-insured medical reimbursement plan tested under §105(h), and a DCFSA is tested under §129(d). A plan that fails loses the exclusion for the highly compensated participants, key employees or HCEs affected — the workbench lists them and the dollar amounts.</p></details>
+
+    <details class="faq"><summary>Who is a highly compensated individual under §125(e)?</summary><p>Under §125(e) and Prop. Treas. Reg. §1.125-7(a), a highly compensated individual is an officer (any officer — there is no pay threshold), a shareholder who owns more than 5% of the voting power or value of the stock (determined without attribution), or a highly compensated individual — prior plan year pay over the §414(q)(1)(B) limit ($160,000 for a 2026 plan year, so 2025 pay over $160,000; the employer may also require top-paid-group membership) — and the spouse or dependent of any of those people. A highly compensated participant is one of them who is eligible to participate.</p></details>
+
+    <details class="faq"><summary>How is the §125 eligibility test run?</summary><p>Prop. Treas. Reg. §1.125-7(b) applies the nondiscriminatory classification test of §1.410(b)-4 with 'highly compensated individual' substituted for HCE. The ratio percentage is the share of non-highly-compensated individuals eligible to participate divided by the share of highly compensated individuals eligible to participate. It is compared with the safe harbor percentage (50%, cut by ¾ of a point for each whole point that the non-highly-compensated concentration percentage exceeds 60%) and the unsafe harbor percentage (40% less the same reduction, never below 20%). At or above the safe harbor the plan passes; below the unsafe harbor it fails; in between the IRS decides on the facts. The classification must also be reasonable, and anyone who has completed three years of employment must be allowed to elect by the first day of the next plan year. If the plan requires three years of service, employees with less than three years may be left out of the test.</p></details>
+
+    <details class="faq"><summary>What is the key employee concentration test?</summary><p>Under §125(b)(2) and Prop. Treas. Reg. §1.125-7(d), the qualified benefits (statutory nontaxable benefits) provided to key employees may not exceed 25% of the aggregate qualified benefits provided to all employees through the cafeteria plan. If it exceeds 25%, each key employee includes in gross income an amount equal to the maximum taxable benefit he or she could have elected for the plan year. The workbench shows the concentration percentage, the amount over the 25% line, how much key-employee benefits would have to fall (or non-key benefits rise) to pass, and a taxable reclassification schedule.</p></details>
+
+    <details class="faq"><summary>Who is a key employee for the §125(b)(2) test?</summary><p>A key employee is defined by §416(i)(1): an officer earning more than the indexed threshold ($235,000 for 2026, $245,000 for 2027; no more than the lesser of 50 or 10% of employees, at least three count), a more-than-5% owner (with §318 attribution), or a more-than-1% owner earning over $150,000. Prop. Reg. §1.125-7(a)(10) reads key-employee status at any time during the preceding plan year, so the workbench defaults to prior-year compensation and the prior-year officer threshold ($230,000 for 2026, $235,000 for 2027). A spouse's or child's ownership is added through the Related To column; a spouse of a 55% owner is therefore a key employee too.</p></details>
+
+    <details class="faq"><summary>How does the contributions and benefits test work?</summary><p>Prop. Treas. Reg. §1.125-7(c) requires a uniform opportunity for similarly situated participants to elect each qualified benefit and a utilization result that does not favor highly compensated participants. Qualified benefits are disproportionate if aggregate qualified benefits elected by highly compensated participants, as a percentage of their aggregate compensation, exceed the same percentage for non-highly-compensated participants. Separately, employer contributions used for qualified benefits (flex credits) as a percentage of pay may not be higher for highly compensated participants. The plan passes if either limb does not discriminate and benefits are uniformly available. A plan can also pass through the health benefit safe harbor or — for a premium-only plan — through the eligibility safe harbor.</p></details>
+
+    <details class="faq"><summary>What is the health benefits safe harbor and the premium-only-plan safe harbor?</summary><p>Under §125(g)(2) and Prop. Reg. §1.125-7(e), a cafeteria plan providing major-medical health benefits is not discriminatory as to benefits and contributions if employer contributions for each participant equal 100% of the cost of the coverage of the majority of similarly situated highly compensated participants (or at least 75% of the cost of the highest-cost coverage), and any contributions above that bear a uniform relationship to compensation. Under §1.125-7(f), a premium-only plan (POP) is deemed to satisfy the contributions and benefits test if it passes the eligibility safe harbor percentage test. The workbench evaluates both when the census carries the premium and employer-contribution columns.</p></details>
+
+    <details class="faq"><summary>What are the DCFSA tests under §129(d)?</summary><p>Three tests plus a limit. §129(d)(4): amounts for more-than-5% owners (with attribution) and their spouses or dependents may not exceed 25% of the year's dependent care assistance. §129(d)(2)–(3): eligibility must not discriminate in favor of §414(q) highly compensated employees. §129(d)(8): the average dependent care benefit for non-HCEs must be at least 55% of the HCE average; employees earning less than $25,000 may be ignored, and employees under 21 or with less than one year of service are left out. Separately, the $7,500 exclusion ($3,750 married filing separately) caps what an employee may exclude under §129(a)(2). If a §129(d) test fails, only non-HCEs keep the exclusion.</p></details>
+
+    <details class="faq"><summary>How does the §105(h) Health FSA test work?</summary><p>A health FSA is a self-insured medical reimbursement plan. §105(h)(3): the plan must benefit 70% of all employees (after excluding those with under 3 years of service, under age 25, part-time or seasonal employees, collective-bargaining employees and nonresident aliens) — or 80% of those eligible if at least 70% of all employees are eligible — or pass a nondiscriminatory classification test. §105(h)(4): the same benefits and the same maximum must be available to every participant. Highly compensated individuals are the 5 highest-paid officers, more-than-10% shareholders and the top-paid 25% of employees (rounded up). Excess reimbursement is taxed to the highly compensated individual: a benefit only they get is excess in full; for an eligibility failure it is the reimbursement × (total reimbursements to highly compensated individuals ÷ total reimbursements to all employees).</p></details>
+
+    <details class="faq"><summary>What is a simple cafeteria plan?</summary><p>§125(j) lets an eligible employer (100 or fewer employees in either of the two preceding years) avoid the nondiscrimination tests if the plan (1) lets every employee with 1,000 hours of service in the prior year participate (with limited age, service and bargaining exceptions), (2) lets each eligible employee elect any benefit, and (3) requires the employer to contribute a uniform percentage of at least 2% of pay for each qualified employee, or a matching contribution of at least the lesser of 6% of pay or twice the employee's salary reduction, with the matching rate for highly compensated and key employees no higher. A qualifying plan is treated as meeting §125(b) and (c), §105(h) and §129(d)(2),(3),(4),(8).</p></details>
+
+    <details class="faq"><summary>What are the 2026 and 2027 limits?</summary><p>2026: §414(q)(1)(B) highly compensated threshold $160,000 (2025 pay), key-employee officer $235,000, key-employee 1% owner $150,000, health FSA salary reduction $3,400 (carryover $680), DCFSA $7,500 ($3,750 MFS). 2027: the §414(q)(1)(B) limit is $170,000 but the 2027 test still looks at 2026 pay against $160,000; key-employee officer $245,000 (2026 pay against $235,000); health FSA $3,500 (carryover $700); DCFSA unchanged at $7,500. Sources: IRS Notice 2025-67, Notice 2026-66, Rev. Proc. 2025-32, Rev. Proc. 2026-35 and §129(a)(2)(A) as amended by P.L. 119-21.</p></details>
+
+    <details class="faq"><summary>What happens when a test fails?</summary><p>§125(b)(1): if the eligibility or contributions-and-benefits test fails, the exclusion does not apply to benefits of highly compensated participants — their elected qualified benefits for the plan year become includible in gross income. §125(b)(2): if the key employee concentration test fails, each key employee includes the maximum taxable benefit they could have elected. §129(d): only non-HCEs keep the DCFSA exclusion. §105(h)(7): a highly compensated individual's excess reimbursement is included in income. Amounts are reported in the year the plan year ends. The workbench builds the reclassification schedule and lets you model a benefit reduction or increase to pass.</p></details>
+
+    <details class="faq"><summary>Does my census leave my computer?</summary><p>No. The census is parsed and tested entirely in your browser tab. There is no server, no upload and no analytics event carrying file data. SSN and employee-name columns are removed at parse time, dates of birth become age at plan-year end and are discarded, and every value is rendered with textContent.</p></details>
+
+    <details class="faq"><summary>Is this a substitute for a TPA, CPA or ERISA counsel?</summary><p>No. It is an educational estimate built on the 2026 and 2027 limits and the published regulations, including proposed regulations that are not final. It does not model full multi-level §318 attribution, controlled-group aggregation, the average benefit test, permitted disaggregation of the under-3-year group, non-resident alien exclusions (no census field), actual claims run-out, or HSA, group-term life and other benefits outside the three modules. Confirm the result with your TPA, CPA or ERISA counsel before changing elections or payroll.</p></details>
+  </section>
+
+  <!-- ═══════════════ SOURCES ═══════════════ -->
+  <section id="sources" class="card sources">
+    <h2>Primary sources</h2>
+    <ul>
+      <li>IRC §125 — cafeteria plans — <a href="https://www.law.cornell.edu/uscode/text/26/125" rel="noopener nofollow" target="_blank">law.cornell.edu/uscode/text/26/125</a></li>
+      <li>IRC §129 — dependent care assistance programs — <a href="https://www.law.cornell.edu/uscode/text/26/129" rel="noopener nofollow" target="_blank">law.cornell.edu/uscode/text/26/129</a></li>
+      <li>IRC §105(h) — self-insured medical reimbursement plans — <a href="https://www.law.cornell.edu/uscode/text/26/105" rel="noopener nofollow" target="_blank">law.cornell.edu/uscode/text/26/105</a></li>
+      <li>IRC §416(i) — key employee — <a href="https://www.law.cornell.edu/uscode/text/26/416" rel="noopener nofollow" target="_blank">law.cornell.edu/uscode/text/26/416</a></li>
+      <li>Prop. Treas. Reg. §1.125-7 — cafeteria plan nondiscrimination rules (72 FR 43938, Aug. 6, 2007) — <a href="https://www.federalregister.gov/documents/2007/08/06/E7-14827/employee-benefits-cafeteria-plans" rel="noopener nofollow" target="_blank">federalregister.gov/documents/2007/08/06/E7-14827</a></li>
+      <li>26 CFR §1.410(b)-4 — nondiscriminatory classification test and safe / unsafe harbor table — <a href="https://www.ecfr.gov/current/title-26/section-1.410(b)-4" rel="noopener nofollow" target="_blank">ecfr.gov/current/title-26/section-1.410(b)-4</a></li>
+      <li>26 CFR §1.105-11 — self-insured medical reimbursement plan — <a href="https://www.ecfr.gov/current/title-26/section-1.105-11" rel="noopener nofollow" target="_blank">ecfr.gov/current/title-26/section-1.105-11</a></li>
+      <li>IRS Notice 2026-66 (2027 COLA limits) — <a href="https://www.irs.gov/pub/irs-drop/n-26-66.pdf" rel="noopener nofollow" target="_blank">irs.gov/pub/irs-drop/n-26-66.pdf</a></li>
+      <li>IRS Notice 2025-67 (2026 COLA limits) — <a href="https://www.irs.gov/pub/irs-drop/n-25-67.pdf" rel="noopener nofollow" target="_blank">irs.gov/pub/irs-drop/n-25-67.pdf</a></li>
+      <li>IRS Rev. Proc. 2026-35 (2027 FSA and fringe benefit limits) and Rev. Proc. 2025-32 (2026 limits) — <a href="https://www.irs.gov/retirement-plans/cola-increases-for-dollar-limitations-on-benefits-and-contributions" rel="noopener nofollow" target="_blank">irs.gov/retirement-plans/cola-increases…</a></li>
+      <li>One Big Beautiful Bill Act, P.L. 119-21 §70404 (DCFSA limit $7,500 from 2026) — <a href="https://www.congress.gov/bill/119th-congress/house-bill/1" rel="noopener nofollow" target="_blank">congress.gov/bill/119th-congress/house-bill/1</a></li>
+    </ul>
+    <p class="hint">This workbench is an educational estimate and is not tax, legal or auditing advice. Verify results with your TPA, CPA or ERISA counsel before changing elections, payroll or filings.</p>
+  </section>
+
+</main>
+
+<details class="basis">
+  <summary>Basis, scope and known limits — v1, 20 December 2026</summary>
+  <ul>
+    <li><strong>Basis date:</strong> 2026-12-20. Limits: IRS Notice 2025-67 (2026), Notice 2026-66 (2027), Rev. Proc. 2025-32 (2026 FSA), Rev. Proc. 2026-35 (2027 FSA), IRC §129(a)(2)(A) as amended by P.L. 119-21 §70404. The §414(q)(1)(B) figure announced for a year applies to the lookback test of the following plan year (2027 plan year → 2026 pay against $160,000).</li>
+    <li><strong>Included:</strong> §125(e) highly compensated individual (any officer, 5% shareholder without attribution, prior-year pay over the §414(q)(1)(B) limit with optional top-paid group election, spouse/dependent through the Related To column); §414(q) HCE for §129 and §125(j); §416(i)(1) key employee on the preceding-year (default) or current-year basis with one-level §318 family attribution and the officer cap; eligibility conditions (age, years of service, hours, excluded classes, Eligible override); §1.125-7(b) eligibility test with the §1.410(b)-4(c)(4) safe / unsafe harbor table and the three-year deadline; §125(b)(2) 25% key-employee concentration test with required reduction (pro rata and largest-first) and non-key increase scenarios; §125(c) availability attestation, qualified-benefit and flex-credit utilization limbs, §125(g)(2) / §1.125-7(e) health benefits safe harbor (100% majority-HCP cost or 75% of highest cost, uniform excess over pay) and §1.125-7(f) premium-only-plan safe harbor; §129(d)(4) 25% principal-owner concentration, §129(d)(8) 55% average benefits with the optional $25,000 cut-off, §129(d)(2)–(3) classification, §129(a)(2) limit; §105(h)(3) 70% / 80% eligibility test with the (3)(B) exclusions, classification alternative, §105(h)(4) benefits test via uniform attestation and maximum-reimbursement column, §105(h)(5) HCI (5 highest-paid officers, >10% owners, top-paid 25% rounded up), §105(h)(7) / §1.105-11(e) excess reimbursement (discriminatory benefit and coverage formulas); §125(j) simple cafeteria plan check; §125(i) health FSA limit; taxable reclassification schedule; CSV / JSON / print reports.</li>
+    <li><strong>Not modelled:</strong> multi-level §318 attribution (entities, grandchildren, parents beyond the one Related To link); controlled-group and affiliated-service-group aggregation; the average benefit test; permissive disaggregation of the under-three-year group (§1.125-7(g)); optional aggregation of plans (§1.125-7(h)); nonresident-alien exclusions (no census column); officers judged on facts and circumstances beyond the Officer flag; seasonal employment (no months column); actual claims run-out and forfeitures; earnings; HSA, group-term life and other benefits; income tax, FICA, W-2 reporting or state consequences of a failed test.</li>
+    <li><strong>Conventions:</strong> the §125(e) and §105(h) "benefits" tests treat "benefits" as eligible to participate under the plan's conditions; the §105(h) 80% alternative is shown as eligible ≥ 70% of all employees and participants ≥ 80% of eligible; the top-paid 25% for §105(h) keeps excludable employees who are participants; a key employee's maximum taxable benefit is the plan-level cash option, then the Cash in Lieu column, then the key employee's qualified benefits (flagged); Health FSA reimbursements fall back to the election when there is no reimbursement column; the §125(c) flex-credit limb is evaluated only when some employer contribution exists; the health safe harbor uses one similarly situated group and the most frequent HCP premium cost (ties → lower cost).</li>
+    <li><strong>Rounding:</strong> money in integer cents; percentages in 0.01 percentage points, round half up; exact integer cross-multiplication decides pass/fail; required reductions round up to the next cent.</li>
+    <li><strong>Privacy:</strong> SSN and name columns are dropped at parse time; DOB is converted to age at 12/31 and the column discarded; no network request carries census data; rendering uses textContent only.</li>
+  </ul>
+</details>
+
+<footer class="site">
+  <div class="wrap">
+    <p>§125 Cafeteria Plan Nondiscrimination Testing Workbench · 2026–2027 plan years · Runs in your browser — no sign-up, no upload.</p>
+    <p><a href="https://loodatools.com/">All web tools</a> · <a href="https://loodatools.com/about/">About</a> · <a href="https://loodatools.com/contact/">Contact</a> · <a href="https://loodatools.com/privacy/">Privacy</a> · <a href="https://loodatools.com/terms/">Terms</a></p>
+  </div>
+</footer>
+
+<details class="updatelog">
+  <summary>Update log — v1, 2026-12-20</summary>
+  <ul>
+    <li><strong>v1 · 2026-12-20</strong> — First release: census CSV/XLSX import with SSN/name/DOB discard and column mapping, §125(e) HCI and §416(i) key-employee screening, §1.125-7(b) eligibility test with the §1.410(b)-4 safe/unsafe harbor table, §125(b)(2) 25% key-employee concentration test with fix scenarios, §125(c) contributions and benefits test with the §125(g)(2) health safe harbor and the §1.125-7(f) POP safe harbor, §129(d) DCFSA tests and §129(a)(2) limit, §105(h) Health FSA eligibility, benefits test and excess reimbursement, §125(j) simple cafeteria plan check, §125(i) Health FSA limit, taxable reclassification schedule, printable report and CSV/JSON downloads, 2026 and 2027 limits.</li>
+  </ul>
+</details>
+
+<div id="stickyBar" class="stickybar" role="status" aria-live="polite" hidden>
+  <div class="sticky-l1"><span class="sticky-k" id="stickyTitle">No census loaded</span><span class="sticky-v" id="stickyValue">—</span></div>
+  <div class="sticky-l2"><span id="stickySub">Load the sample census to start</span><button id="stickyGo" class="btn small primary" type="button">Results →</button></div>
+</div>
+
+<script src="vendor/xlsx.full.min.js?v=20261220a"></script>
+<script src="census-parser.js?v=20261220a"></script>
+<script src="engine.js?v=20261220a"></script>
+<script src="sample-data.js?v=20261220a"></script>
+<script src="app.js?v=20261220a"></script>
+<!-- looda:cfg -->
+<script>window.LOODA_PAGE={"key":"sec125-ndt-workbench","name":"미국 §125 NDT 워크벤치","name_en":"§125 Cafeteria Plan Nondiscrimination Testing Workbench","group":"미국 혜택·급여"};</script>
+<script src="/assets/looda-ux.js?v=20261218d" defer></script>
+<!-- /looda:cfg -->
+</body>
+</html>
