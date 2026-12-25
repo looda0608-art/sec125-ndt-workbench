@@ -123,6 +123,10 @@
     if (s === 'n' || s === 'no' || s === 'false' || s === '0') return false;
     return null;
   }
+  /* "Non-Union", "Nonunion", "Not bargaining", "No union" must not match "union" / "bargain". */
+  function negatedBefore(text, idx) {
+    return /(^|[^a-z])(non|not|no)[\s\-_\/]*$/.test(text.slice(0, idx));
+  }
   function classExcluded(classification, excludedCsv) {
     if (!excludedCsv) return false;
     var cls = String(classification || '').toLowerCase();
@@ -130,12 +134,16 @@
     var parts = String(excludedCsv).split(/[,;|]/);
     for (var i = 0; i < parts.length; i++) {
       var p = parts[i].trim().toLowerCase();
-      if (p && cls.indexOf(p) >= 0) return true;
+      if (!p) continue;
+      var at = cls.indexOf(p);
+      if (at >= 0 && !negatedBefore(cls, at)) return true;
     }
     return false;
   }
   function isCba(classification) {
-    return /union|cba|collective|bargain/i.test(String(classification || ''));
+    var cls = String(classification || '').toLowerCase();
+    var m = /union|cba|collective|bargain/.exec(cls);
+    return !!m && !negatedBefore(cls, m.index);
   }
   function isFamilyRelation(rel) {
     var s = String(rel == null ? '' : rel).trim().toLowerCase();
@@ -420,7 +428,9 @@
       return p.yearsBeforeStart != null && p.yearsBeforeStart >= 3 && !p.eligible;
     }).map(function (p) { return p.id; });
 
-    var safeRatioPass = ct.status === 'pass';
+    /* 'na': no highly compensated individual, or no non-highly-compensated individual, in the
+       test group — there is no ratio to compare and nobody to favor, so the ratio test is not failed. */
+    var safeRatioPass = ct.status === 'pass' || ct.status === 'na';
     var pass = safeRatioPass && !!plan.reasonableClassification;
     return {
       applicable: true,
@@ -478,7 +488,7 @@
     var rows = keyEmps.map(function (p) {
       var maxTax = 0, basis = 'none';
       if (plan.maxTaxableBenefitCents > 0) { maxTax = plan.maxTaxableBenefitCents; basis = 'plan'; }
-      else if (p.taxableElectionCents > 0) { maxTax = p.taxableElectionCents; basis = 'elected'; }
+      else if (p.taxableElectionCents > p.qualifiedBenefitsCents) { maxTax = p.taxableElectionCents; basis = 'elected'; }
       else { maxTax = p.qualifiedBenefitsCents; basis = 'assumed-benefits'; }
       return {
         id: p.id, keyReason: p.keyReason, ownershipPct: p.ownershipAttributedPct,
@@ -686,7 +696,7 @@
       ratioBp: cls.ratioBp, status: cls.status,
       safeHarborHundredths: cls.safeHundredths, unsafeHarborHundredths: cls.unsafeHundredths,
       nhceConcentrationPct: cls.concentrationPct,
-      pass: cls.status === 'pass'
+      pass: cls.status === 'pass' || cls.status === 'na'
     };
 
     /* §129(a)(2) limit check */
@@ -715,7 +725,9 @@
     function isExcludable(p) {
       // §105(h)(3)(B) / §1.105-11(c)(2)(iii)
       if (plan.hfsaExcludeService3 && p.yearsBeforeStart != null && p.yearsBeforeStart < 3) return true;
-      if (plan.hfsaExcludeAge25 && p.age != null && p.age < 25) return true;
+      /* Treas. Reg. §1.105-11(c)(2)(iii)(B): "not attained age 25 prior to the beginning of the plan
+         year"; p.age is the age at plan-year end, so the age on the day before the year is one less. */
+      if (plan.hfsaExcludeAge25 && p.age != null && p.age - 1 < 25) return true;
       if (plan.hfsaExcludePartTime && p.hours != null && p.hours < plan.hfsaPartTimeHours) return true;
       if (plan.hfsaExcludeCBA && p.cbaCovered) return true;
       return false;
@@ -866,8 +878,10 @@
     // §125(j)(3) contribution requirement on behalf of each qualified employee
     var qualified = ps.filter(function (p) { return p.eligible && !p.hce414q && !p.key; });
     var nonelectiveShort = [], matchingShort = [];
-    var pct = plan.simpleNonelectivePct;
-    var capPct = plan.simpleMatchingCapPct;
+    /* §125(j)(3)(A): the uniform nonelective rate may not be under 2%, and the matching floor is the
+       lesser of 6% of pay or twice the salary reduction — neither figure can be lowered by the plan. */
+    var pct = Math.max(2, plan.simpleNonelectivePct);
+    var capPct = 6;
     qualified.forEach(function (p) {
       var neReq = ceilDiv(pct * p.compCents, 100);
       if (p.employerFlexCents < neReq) nonelectiveShort.push({ id: p.id, requiredCents: neReq, actualCents: p.employerFlexCents });
@@ -921,6 +935,8 @@
     if (noHire.length) add('warn', 'NO_HIRE', noHire.length + ' employee(s) have no hire date — service conditions were skipped for them (' + noHire.slice(0, 4).map(function (p) { return p.id; }).join(', ') + ').');
     var noOwn = ps.every(function (p) { return !(p.ownershipPct > 0); });
     if (noOwn) add('warn', 'NO_OWNERSHIP', 'No employee has an ownership percentage — 5%/10% owner tests and key-employee ownership tests cannot bite.');
+    var ownVals = ps.filter(function (p) { return p.ownershipPct > 0; });
+    if (ownVals.length && ownVals.every(function (p) { return p.ownershipPct <= 1; })) add('warn', 'OWNERSHIP_FRACTION', 'Every ownership value is between 0 and 1 (' + ownVals.slice(0, 4).map(function (p) { return p.id + ': ' + p.ownershipPct; }).join(', ') + '). A percentage-formatted Excel column arrives as a fraction (55% is read as 0.55), so as loaded nobody can pass the more-than-1%, 5% or 10% owner tests. Enter ownership in percent points (55) and reload.');
     var noPriorPaid = ps.every(function (p) { return !p.hasHfsaPaid; });
     if (noPriorPaid && ps.some(function (p) { return p.hfsaCents > 0; })) add('info', 'HFSA_PAID_ASSUMED', 'No Health FSA reimbursement column — reimbursements are assumed equal to the election for the §105(h) excess-reimbursement calculation.');
     var zeroComp = ps.filter(function (p) { return p.eligible && p.compCents <= 0; });

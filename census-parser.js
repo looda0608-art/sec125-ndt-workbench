@@ -180,13 +180,13 @@
   /* ────────────────────────── sensitive-column detection ────────────────────────── */
   function isSsnHeader(header) {
     var h = normHeader(header);
-    return /ssn|socialsecurity/.test(h) || h === 'socsec' || h === 'ssnumber' || h === 'sscard';
+    return /ssn|socialsec|socsec|taxid|taxpayerid/.test(h) || h === 'ss' || h === 'ssnumber' || h === 'sscard' || h === 'tin' || h === 'itin';
   }
   function isNameHeader(header) {
     var n = normHeader(header);
     if (isSsnHeader(header)) return false;
     if (['name', 'employeename', 'fullname', 'firstname', 'lastname', 'employeefullname', 'employeenamefirst', 'legalname', 'firstnamelegal', 'lastnamelegal', 'namefirst', 'namelast', 'eno', 'name', 'employee', 'first', 'last'].indexOf(n) >= 0) return true;
-    if (/name$/.test(n) && !SENSITIVE_BLOCK_WORDS.some(function (w) { return n.indexOf(w) >= 0; })) return true;
+    if (/^name|name$/.test(n) && !SENSITIVE_BLOCK_WORDS.some(function (w) { return n.indexOf(w) >= 0; })) return true;
     return false;
   }
 
@@ -306,11 +306,30 @@
     var mapping = opts.mapping ? Object.assign({}, auto.mapping, opts.mapping) : auto.mapping;
     var sensitive = auto.sensitive;
 
+    /* a column whose values look like SSNs is dropped whatever its header says (e.g. an SSN used as the ID) */
+    var SSN_VALUE = /^\s*(\d{3}|[*xX#]{3})-(\d{2}|[*xX#]{2})-\d{4}\s*$/;
+    for (var sc = 0; sc < headersRaw.length; sc++) {
+      var known = false;
+      for (var sk = 0; sk < sensitive.length; sk++) if (sensitive[sk].index === sc) known = true;
+      if (known) continue;
+      var seenVals = 0, ssnHits = 0;
+      for (var sr = 0; sr < dataRows.length; sr++) {
+        var sv = dataRows[sr][sc];
+        if (sv == null || String(sv).trim() === '') continue;
+        seenVals++;
+        if (SSN_VALUE.test(String(sv))) ssnHits++;
+      }
+      if (ssnHits > 0 && ssnHits * 10 >= seenVals * 6) {
+        sensitive.push({ index: sc, header: headersRaw[sc] || ('Column ' + (sc + 1)), kind: 'ssn' });
+        notes.push('column "' + (headersRaw[sc] || (sc + 1)) + '" held SSN-formatted values and was discarded');
+      }
+    }
+
     // DOB column: use for age then drop
     var dobCol = -1;
     for (var d = 0; d < headersRaw.length; d++) {
       var nh = normHeader(headersRaw[d]);
-      if (['dob', 'dateofbirth', 'birthdate', 'birthday', 'birth', 'dateofbirthmmddyyyy'].indexOf(nh) >= 0) { dobCol = d; break; }
+      if (/^dob|dob$|birth/.test(nh)) { dobCol = d; break; }   /* also "Employee DOB", "DOB (mm/dd/yy)" */
     }
     var planYear = opts.planYear || 2026;
     var ages = dataRows.map(function (r) { return dobCol >= 0 ? ageFromDob(r[dobCol], planYear) : null; });
@@ -427,11 +446,19 @@
     var name = String(fileName || '').toLowerCase();
     if (/\.(xlsx|xlsm|xlsb|xls)$/.test(name)) {
       var sheets = workbookToSheets(buffer);
-      return sheets.map(function (s) {
+      var all = sheets.map(function (s) {
         var t = prepareTable(s.rows, opts);
         t.sheetName = s.name;
         return t;
       }).filter(function (t) { return t.rows.length > 0; });
+      /* a lookup or summary sheet would otherwise be merged in as extra, eligible employees */
+      var census = all.filter(function (t) { return t.mapping.id !== undefined || t.mapping.comp !== undefined; });
+      if (census.length && census.length < all.length) {
+        var skipped = all.filter(function (t) { return census.indexOf(t) < 0; }).map(function (t) { return t.sheetName; });
+        census[0].notes.push(skipped.length + ' sheet(s) without an Employee ID or Compensation column ignored: ' + skipped.join(', '));
+        return census;
+      }
+      return all;
     }
     var text = typeof buffer === 'string' ? buffer : new TextDecoder('utf-8').decode(new Uint8Array(buffer));
     var parsed = parseDelimited(text);

@@ -358,8 +358,8 @@
     tile('Key employee 25%', pct(r.keyConcentration.ratioBp),
       r.keyConcentration.pass ? 'at or under 25%' : 'over by ' + money(r.keyConcentration.over25Cents),
       r.keyConcentration.pass ? 'pass' : 'fail');
-    tile('Eligibility ratio', pct(r.eligibility.ratioBp),
-      'safe harbor ' + hpct(r.eligibility.safeHarborHundredths) + ' · NHCI ' + r.eligibility.nhciConcentrationPct + '%',
+    tile('Eligibility ratio', r.eligibility.status === 'na' ? 'n/a' : pct(r.eligibility.ratioBp),
+      r.eligibility.status === 'na' ? 'no HCI, or no non-HCI, in the test group' : 'safe harbor ' + hpct(r.eligibility.safeHarborHundredths) + ' · NHCI ' + r.eligibility.nhciConcentrationPct + '%',
       r.eligibility.pass ? 'pass' : 'fail');
     tile('Contributions & benefits', r.cb.pass ? 'PASS' : 'FAIL',
       'HCP ' + pct(r.cb.hcpRateBp) + ' vs NHCP ' + pct(r.cb.nhcpRateBp), r.cb.pass ? 'pass' : 'fail');
@@ -386,13 +386,13 @@
       ['Test population', String(e.populationCount)],
       ['HCI eligible / total', e.hciBenefiting + ' / ' + e.hciTotal],
       ['NHCI eligible / total', e.nhciBenefiting + ' / ' + e.nhciTotal],
-      ['Ratio percentage', pct(e.ratioBp)],
+      ['Ratio percentage', e.status === 'na' ? 'n/a' : pct(e.ratioBp)],
       ['NHCI concentration', e.nhciConcentrationPct + '%'],
       ['Safe harbor %', hpct(e.safeHarborHundredths)],
       ['Unsafe harbor %', hpct(e.unsafeHarborHundredths)],
       ['Classification', e.reasonableClassification ? 'reasonable (attested)' : 'NOT reasonable']
     ])];
-    elKids.push(note('Prop. Treas. Reg. §1.125-7(b) runs the §1.410(b)-4 nondiscriminatory classification test with highly compensated individual in place of HCE. Ratio = (NHCI eligible ÷ NHCI total) ÷ (HCI eligible ÷ HCI total). Safe harbor = 50% less ¾ point for each whole point the NHCI concentration exceeds 60%; unsafe harbor = 40% less the same reduction, never under 20%. ' + (e.status === 'pass' ? 'The ratio is at or above the safe harbor.' : e.status === 'facts' ? 'The ratio sits between the unsafe and safe harbors — a facts-and-circumstances determination.' : 'The ratio is below the unsafe harbor — the classification is discriminatory.') + (e.excludeUnder3 ? ' Under-3-year employees were left out of the test because the plan requires three years of service.' : ' The plan lets employees in before three years, so every employee (except collective-bargaining employees) is in the test.')));
+    elKids.push(note('Prop. Treas. Reg. §1.125-7(b) runs the §1.410(b)-4 nondiscriminatory classification test with highly compensated individual in place of HCE. Ratio = (NHCI eligible ÷ NHCI total) ÷ (HCI eligible ÷ HCI total). Safe harbor = 50% less ¾ point for each whole point the NHCI concentration exceeds 60%; unsafe harbor = 40% less the same reduction, never under 20%. ' + (e.status === 'na' ? 'There is no highly compensated individual, or no non-highly-compensated individual, in the test group, so there is no ratio to compare and the ratio test is treated as not failed.' : e.status === 'pass' ? 'The ratio is at or above the safe harbor.' : e.status === 'facts' ? 'The ratio sits between the unsafe and safe harbors — a facts-and-circumstances determination.' : 'The ratio is below the unsafe harbor — the classification is discriminatory.') + (e.excludeUnder3 ? ' Under-3-year employees were left out of the test because the plan requires three years of service.' : ' The plan lets employees in before three years, so every employee (except collective-bargaining employees) is in the test.')));
     if (e.threeYearViolations.length) elKids.push(h('p', { class: 'note', text: '⚠ §1.125-7(b)(2): employee(s) with three or more years of service not yet eligible: ' + e.threeYearViolations.join(', ') }));
     $('eligBody').replaceChildren(resCard('§125(b)(1)(A) · Eligibility test', pEl.text, pEl.cls, elKids));
 
@@ -525,7 +525,7 @@
 
     /* statutory limits */
     var lc = r.limitsCheck;
-    var lKids = [note('§125(i): health FSA salary reduction limit $' + num(lc.hfsaLimitCents / 100) + ' (carryover $' + num(lc.hfsaCarryoverCents / 100) + '). §129(a)(2): DCFSA limit $' + num(lc.dcfsaLimitCents / 100) + '. An election above the limit is included in gross income to the extent of the excess.')];
+    var lKids = [note('§125(i): health FSA salary reduction limit $' + num(lc.hfsaLimitCents / 100) + ' (carryover $' + num(lc.hfsaCarryoverCents / 100) + '). §129(a)(2): DCFSA limit $' + num(lc.dcfsaLimitCents / 100) + '. A DCFSA amount above the §129(a)(2) limit is included in gross income to the extent of the excess. A health FSA election above the §125(i) limit is different: under §125(i)(1) a health FSA is not a qualified benefit unless the plan caps salary reductions at the limit, so the excess shown is the amount to refund and report as wages under the correction relief in Notice 2012-40 — not the full exposure if it is left uncorrected.')];
     if (lc.hfsaOver.length) {
       lKids.push(table([{ label: 'Health FSA over the §125(i) limit' }, { label: 'Election', num: true }, { label: 'Excess (taxable)', num: true }],
         lc.hfsaOver.map(function (x) { return [x.id, money(x.electionCents), money(x.excessCents)]; })
@@ -608,6 +608,15 @@
         ['NHCE average', money(dd.avg55.nhceAvgCents)]
       ]));
       df.push(note('For the 55% test: the non-HCE average is ' + pct(dd.avg55.ratioBp) + ' of the HCE average across ' + dd.avg55.nhceCount + ' non-HCE and ' + dd.avg55.hceCount + ' HCE employees' + (dd.avg55.excludedUnder25k ? ' (under-$25,000 employees disregarded)' : '') + '. ' + (dd.avg55.pass ? 'It meets the 55% floor.' : 'Raising non-HCE dependent care assistance by ' + money(dd.avg55.shortfallCents) + ' in total (about ' + money(Math.ceil(dd.avg55.shortfallCents / Math.max(1, dd.avg55.nhceCount))) + ' per non-HCE employee) would reach 55%. Reducing HCE elections would also lift the ratio.')));
+      if (!dd.pass) {
+        var hceRows = r.participants.filter(function (p) { return p.hce414q && p.dcfsaCents > 0; });
+        if (hceRows.length) {
+          df.push(table([{ label: '§414(q) HCE' }, { label: 'DCFSA benefit includible', num: true }],
+            hceRows.map(function (p) { return [p.id, money(p.dcfsaCents)]; })
+              .concat([{ cls: 'total', cells: ['Total', money(hceRows.reduce(function (s, p) { return s + p.dcfsaCents; }, 0))] }])));
+          df.push(note('§129(d)(1): when a §129(d) test fails the program still counts for non-highly-compensated employees only, so each highly compensated employee’s dependent care benefit above is includible. Where the same person is also in the §125 schedule at the top of this tab, that amount already contains their DCFSA — do not add the two.'));
+        }
+      }
     }
     $('dcfsaFixBody').replaceChildren(resCard('DCFSA §129(d) · what would make it pass', dd.applicable ? (dd.pass ? 'PASS' : 'FAIL') : 'n/a', dd.applicable ? (dd.pass ? 'pass' : 'fail') : 'na', df));
 
@@ -632,7 +641,9 @@
   /* ── reports ── */
   function csvCell(v) {
     var s = v == null ? '' : String(v);
-    return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    /* a census value such as =HYPERLINK(...) must stay text when the CSV is opened in a spreadsheet */
+    if (/^[=+\-@\t\r]/.test(s) && !/^-?\d+(\.\d+)?$/.test(s)) s = "'" + s;
+    return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
   }
   function download(name, text, type) {
     var blob = new Blob([text], { type: type || 'text/csv;charset=utf-8' });
